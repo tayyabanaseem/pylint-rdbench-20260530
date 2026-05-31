@@ -813,10 +813,11 @@ class SimilarChecker(BaseChecker, Similar, MapReduceMixin):
 
     def open(self):
         """init the checkers: reset linesets and statistics information"""
+        if self.linter.config.min_similarity_lines == 0:
+            self.linter.config.disable.append("R0801")
         self.linesets = []
         self.stats = self.linter.add_stats(
-            nb_duplicated_lines=0, percent_duplicated_lines=0
-        )
+            nb_duplicated_lines=0, percent_duplicated_lines=0        )
 
     def process_module(self, node):
         """process a module
